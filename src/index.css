@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@theme {
+  --color-primary:        #00D4D4;
+  --color-primary-dark:   #00A8A8;
+  --color-primary-glow:   rgba(0, 212, 212, 0.15);
+  --color-bg-base:        #040D0D;
+  --color-bg-surface:     #0B1A1A;
+  --color-bg-elevated:    #112020;
+  --color-text-primary:   #F0FAFA;
+  --color-text-secondary: #8AADAD;
+  --color-text-muted:     #4D7070;
+  --color-border:         rgba(0, 212, 212, 0.2);
+  --color-border-strong:  rgba(0, 212, 212, 0.5);
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #040D0D;
+  color: #F0FAFA;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #00D4D4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.btn-primary {
+  background: #00D4D4;
+  color: #040D0D;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: #00BEBE;
+  box-shadow: 0 0 24px rgba(0, 212, 212, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1.5px solid #00D4D4;
+  color: #00D4D4;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 212, 212, 0.1);
+}
+
+.benefit-card {
+  background: #0B1A1A;
+  border: 1px solid rgba(0, 212, 212, 0.2);
+  border-radius: 12px;
+  padding: 28px 24px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.benefit-card:hover {
+  border-color: rgba(0, 212, 212, 0.5);
+  box-shadow: 0 0 20px rgba(0, 212, 212, 0.08);
+}
+
+/* Nav link hover — replaces inline JS mouse handlers */
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #8AADAD;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.nav-link:hover { color: #F0FAFA; }
+
+/* Footer link hover */
+.footer-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #4D7070;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-link:hover { color: #8AADAD; }
+
+.social-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #4D7070;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.social-link:hover { color: #00D4D4; }
+
+/* Card hover — replaces inline JS mouse handlers in PorQueGuara */
+.card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  border-color: rgba(0, 212, 212, 0.4) !important;
+  box-shadow: 0 0 24px rgba(0, 212, 212, 0.07);
+}
+
+/* Dot-grid texture for alternate sections */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0, 212, 212, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Step connector line — desktop only */
+.step-line {
+  display: none;
+}
+@media (min-width: 900px) {
+  .step-line {
+    display: block;
+    position: absolute;
+    top: 36px;
+    left: calc(33.33% + 20px);
+    right: calc(33.33% + 20px);
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(0, 212, 212, 0.2) 20%,
+      rgba(0, 212, 212, 0.2) 80%,
+      transparent
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* Hero status pill — hide on tiny screens */
+.hero-status {
+  display: flex;
+}
+@media (max-width: 520px) {
+  .hero-status { display: none; }
+}
+
+/* Respect user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-bounce-slow {
+    animation: none !important;
+  }
+}

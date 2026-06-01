@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"$env:USERPROFILE\\\\.claude\\\\skills\" -ErrorAction SilentlyContinue; Get-ChildItem \"c:\\\\Users\\\\debor\\\\Documents\\\\estudos\\\\empreendedorismo\\\\guara\\\\.claude\\\\skills\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-ChildItem \"$env:USERPROFILE\\\\.claude\" -ErrorAction SilentlyContinue)",
+      "PowerShell(npx skills --help 2>&1)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"security access control B2B SaaS dark modern brazil\" --design-system -p \"Guará\")"
+    ]
+  }
+}
